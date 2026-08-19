@@ -50,5 +50,5 @@ if __name__ == "__main__":
   # Lấy Token từ Environment Variables trên Render
   TOKEN = os.getenv("DISCORD_TOKEN")
 
-  # Bắt buộc truyền bot=False để đăng nhập tài khoản User
-  bot.run(TOKEN, bot=False)
+  # Gọi trực tiếp bot.run(TOKEN) chuẩn theo discord.py-self
+  bot.run(TOKEN)
