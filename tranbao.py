@@ -1,23 +1,19 @@
 import os
-import time
 from threading import Thread
 import discord
 from discord.ext import commands
 from flask import Flask
 
-# ==========================================
-# 1. WEB SERVER GIỮ BOT SỐNG 24/7 (RENDER)
-# ==========================================
+# 1. WEB SERVER GIỮ BOT SỐNG 24/7
 app = Flask("")
 
 
 @app.route("/")
 def home():
-  return "Bot status: ONLINE 24/7 trên Render!"
+  return "User Token Status: ONLINE 24/7"
 
 
 def run():
-  # Render tự cấp PORT ngầm qua biến môi trường
   port = int(os.getenv("PORT", 8080))
   app.run(host="0.0.0.0", port=port)
 
@@ -28,32 +24,20 @@ def keep_alive():
   t.start()
 
 
-# ==========================================
-# 2. KHỞI CHẠY BOT DISCORD
-# ==========================================
-intents = discord.Intents.default()
-intents.message_content = True  # Cho phép đọc lệnh tin nhắn
-
-bot = commands.Bot(command_prefix="!", intents=intents)
+# 2. KHỞI CHẠY USER BOT
+# Dùng commands.Bot của discord.py-self
+bot = commands.Bot(command_prefix="!", self_bot=True)
 
 
 @bot.event
 async def on_ready():
-  print(f"✅ [ONLINE] Bot đã đăng nhập thành công: {bot.user}")
+  print(f"✅ [ONLINE] Đã treo thành công nick User: {bot.user}")
 
 
-@bot.command()
-async def ping(ctx):
-  await ctx.send("Pong! Bot đang chạy 24/7 trên Render cực mượt!")
-
-
-# ==========================================
-# 3. CHẠY CHƯƠNG TRÌNH
-# ==========================================
+# 3. KẾT NỐI
 if __name__ == "__main__":
-  keep_alive()  # Mở web server ngầm cho Render/UptimeRobot
-
-  # Lấy Token từ Render Environment Variables hoặc thay trực tiếp token của bạn vào bên dưới
+  keep_alive()
   TOKEN = os.getenv("DISCORD_TOKEN")
 
-  bot.run(TOKEN)
+  # Bắt buộc truyền bot=False để Discord nhận diện là tài khoản User
+  bot.run(TOKEN, bot=False)
